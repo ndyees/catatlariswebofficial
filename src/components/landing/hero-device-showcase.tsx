@@ -109,7 +109,7 @@ export function HeroDeviceShowcase() {
               type="button"
               onClick={() => setFocused(slot)}
               className={cn(
-                "relative rounded-full px-3.5 py-1 text-xs font-medium transition-colors duration-150 cursor-pointer",
+                "relative isolate rounded-full px-3.5 py-1 text-xs font-medium transition-colors duration-150 cursor-pointer",
                 active ? "text-[#FFFCF7]" : "text-[#78695F] hover:text-[#542A18]"
               )}
             >
@@ -117,10 +117,10 @@ export function HeroDeviceShowcase() {
                 <motion.span
                   layoutId="hero-phone-pill"
                   transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 -z-10 rounded-full bg-[#542A18]"
+                  className="absolute inset-0 z-0 rounded-full bg-[#542A18]"
                 />
               ) : null}
-              <span>{screen.label}</span>
+              <span className="relative z-10">{screen.label}</span>
             </button>
           );
         })}

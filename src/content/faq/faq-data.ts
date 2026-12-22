@@ -58,7 +58,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     featured: true,
     question: "Apakah aplikasi tetap bisa dipakai saat tidak ada koneksi internet?",
     answer:
-      "Bisa. Catat Laris dirancang dengan arsitektur offline-first menggunakan database SQLite lokal di perangkat Anda. Seluruh fitur operasional — Kasir, Dashboard, Produk, Keuangan, Pengeluaran, Inventori, Kalkulator Laba, PIN, serta Backup & Restore — berjalan penuh tanpa internet. Koneksi internet hanya dibutuhkan jika Anda ingin mengirim kritik/saran melalui menu Masukan.",
+      "Bisa. Catat Laris dirancang dengan arsitektur offline-first menggunakan database SQLite lokal di perangkat Anda. Seluruh fitur operasional, Kasir, Dashboard, Produk, Keuangan, Pengeluaran, Inventori, Kalkulator Laba, PIN, serta Backup & Restore berjalan penuh tanpa internet. Koneksi internet hanya dibutuhkan jika Anda ingin mengirim kritik/saran melalui menu Masukan.",
   },
   {
     id: "jenis-usaha-cocok",
@@ -130,7 +130,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: "pembayaran",
     question: "Bagaimana pencatatan transaksi DP (bayar sebagian) atau belum lunas?",
     answer:
-      "Saat checkout di Kasir, Anda dapat memilih status Lunas, Sebagian, atau Belum Lunas. Transaksi yang belum lunas akan tercatat sebagai sisa tagihan (piutang). Ketika pelanggan melunasi di lain hari, catat lewat tombol Pembayaran Lanjutan di Riwayat Transaksi — kas masuk akan bertambah tanpa menggandakan angka omzet penjualan.",
+      "Saat checkout di Kasir, Anda dapat memilih status Lunas, Sebagian, atau Belum Lunas. Transaksi yang belum lunas akan tercatat sebagai sisa tagihan (piutang). Ketika pelanggan melunasi di lain hari, catat lewat tombol Pembayaran Lanjutan di Riwayat Transaksi kas masuk akan bertambah tanpa menggandakan angka omzet penjualan.",
   },
   {
     id: "metode-pembayaran-kustom",

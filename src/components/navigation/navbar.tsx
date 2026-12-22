@@ -40,7 +40,7 @@ export function Navbar() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150",
+                  "relative isolate rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150",
                   active
                     ? "font-semibold text-[#542A18]"
                     : "text-[#78695F] hover:text-[#542A18]"
@@ -54,10 +54,10 @@ export function Navbar() {
                       stiffness: 420,
                       damping: 34,
                     }}
-                    className="absolute inset-0 -z-10 rounded-lg bg-[#FFF0D8]"
+                    className="absolute inset-0 z-0 rounded-lg bg-[#FFF0D8]"
                   />
                 ) : null}
-                <span>{item.label}</span>
+                <span className="relative z-10">{item.label}</span>
               </Link>
             );
           })}

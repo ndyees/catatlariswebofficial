@@ -58,7 +58,7 @@ export function FaqBrowser() {
             aria-selected={selectedCategory === "semua"}
             onClick={() => setSelectedCategory("semua")}
             className={cn(
-              "relative rounded-full border px-3.5 py-1.5 text-xs font-medium transition-[transform,border-color,color] duration-150 active:scale-[0.97] cursor-pointer",
+              "relative isolate rounded-full border px-3.5 py-1.5 text-xs font-medium transition-[transform,border-color,color] duration-150 active:scale-[0.97] cursor-pointer",
               selectedCategory === "semua"
                 ? "border-[#542A18] text-[#FFFCF7]"
                 : "border-[#E9DED1] bg-[#FFFFFF] text-[#78695F] hover:border-[#C77A36] hover:text-[#542A18]"
@@ -68,7 +68,7 @@ export function FaqBrowser() {
               <motion.span
                 layoutId="faq-active-tab"
                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                className="absolute inset-0 -z-10 rounded-full bg-[#542A18]"
+                className="absolute inset-0 z-0 rounded-full bg-[#542A18]"
               />
             ) : null}
             <span className="relative z-10">Semua ({FAQ_ITEMS.length})</span>
@@ -87,7 +87,7 @@ export function FaqBrowser() {
                 aria-selected={active}
                 onClick={() => setSelectedCategory(category.id)}
                 className={cn(
-                  "relative rounded-full border px-3.5 py-1.5 text-xs font-medium transition-[transform,border-color,color] duration-150 active:scale-[0.97] cursor-pointer",
+                  "relative isolate rounded-full border px-3.5 py-1.5 text-xs font-medium transition-[transform,border-color,color] duration-150 active:scale-[0.97] cursor-pointer",
                   active
                     ? "border-[#542A18] text-[#FFFCF7]"
                     : "border-[#E9DED1] bg-[#FFFFFF] text-[#78695F] hover:border-[#C77A36] hover:text-[#542A18]"
@@ -97,7 +97,7 @@ export function FaqBrowser() {
                   <motion.span
                     layoutId="faq-active-tab"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 -z-10 rounded-full bg-[#542A18]"
+                    className="absolute inset-0 z-0 rounded-full bg-[#542A18]"
                   />
                 ) : null}
                 <span className="relative z-10">

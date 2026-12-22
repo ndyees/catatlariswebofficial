@@ -179,7 +179,7 @@ export function ScreenshotGallery({ className }: ScreenshotGalleryProps) {
                     onClick={() => goTo(idx)}
                     aria-pressed={isSelected}
                     className={cn(
-                      "relative rounded-xl border px-3 py-2 text-left text-xs font-medium transition-[transform,border-color,color] duration-150 active:scale-[0.98] cursor-pointer",
+                      "relative isolate rounded-xl border px-3 py-2 text-left text-xs font-medium transition-[transform,border-color,color] duration-150 active:scale-[0.98] cursor-pointer",
                       isSelected
                         ? "border-[#542A18] text-[#FFFCF7]"
                         : "border-[#E9DED1] bg-[#FFFCF7] text-[#542A18] hover:border-[#C77A36] hover:bg-[#FFF0D8]/60"
@@ -193,7 +193,7 @@ export function ScreenshotGallery({ className }: ScreenshotGalleryProps) {
                           stiffness: 420,
                           damping: 32,
                         }}
-                        className="absolute inset-0 -z-10 rounded-[11px] bg-[#542A18] shadow-warm-sm"
+                        className="absolute inset-0 z-0 rounded-[11px] bg-[#542A18] shadow-warm-sm"
                       />
                     ) : null}
                     <span className="relative z-10">{shot.module}</span>
