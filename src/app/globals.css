@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+:root {
+  --brand-dark-brown: #542a18;
+  --brand-coffee: #87451f;
+  --brand-caramel: #c77a36;
+  --brand-cream: #fff0d8;
+  --brand-beige: #e8d3b5;
+  --brand-warm-white: #fffcf7;
+  --brand-secondary-text: #78695f;
+  --brand-border: #e9ded1;
+
+  --background: #fffcf7;
+  --foreground: #32190e;
+  --card: #ffffff;
+  --card-foreground: #32190e;
+  --popover: #ffffff;
+  --popover-foreground: #32190e;
+  --primary: #542a18;
+  --primary-foreground: #fffcf7;
+  --secondary: #fff0d8;
+  --secondary-foreground: #542a18;
+  --muted: #f7efe4;
+  --muted-foreground: #78695f;
+  --accent: #f3e4cf;
+  --accent-foreground: #542a18;
+  --destructive: #b42318;
+  --destructive-foreground: #fffcf7;
+  --border: #e9ded1;
+  --input: #e9ded1;
+  --ring: #c77a36;
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand-dark: var(--brand-dark-brown);
+  --color-brand-coffee: var(--brand-coffee);
+  --color-brand-caramel: var(--brand-caramel);
+  --color-brand-cream: var(--brand-cream);
+  --color-brand-beige: var(--brand-beige);
+  --color-brand-warm-white: var(--brand-warm-white);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    color: var(--brand-dark-brown);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-caramel);
+    outline-offset: 2px;
+  }
+}
+
+.shadow-warm-sm {
+  box-shadow:
+    0 1px 2px rgba(84, 42, 24, 0.05),
+    0 4px 12px -4px rgba(84, 42, 24, 0.06);
+}
+
+.shadow-warm-md {
+  box-shadow:
+    0 1px 3px rgba(84, 42, 24, 0.06),
+    0 12px 32px -12px rgba(84, 42, 24, 0.12);
+}
+
+.shadow-warm-lg {
+  box-shadow:
+    0 2px 6px rgba(84, 42, 24, 0.06),
+    0 24px 48px -18px rgba(84, 42, 24, 0.16);
+}
+
+/* Accordion animations for Radix */
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+.animate-accordion-down {
+  animation: accordion-down 0.2s ease-out;
+}
+
+.animate-accordion-up {
+  animation: accordion-up 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
