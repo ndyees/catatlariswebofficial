@@ -27,7 +27,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "Catat Laris — Aplikasi Kasir & Pembukuan Gratis untuk UMKM Kuliner",
+    default: "Catat Laris - Aplikasi Kasir & Pembukuan Gratis untuk UMKM",
     template: "%s | Catat Laris",
   },
   description: BRAND.longDescription,
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     siteName: BRAND.name,
-    title: "Catat Laris — Aplikasi Kasir & Pembukuan Gratis untuk UMKM Kuliner",
+    title: "Catat Laris | Aplikasi Kasir & Pembukuan Gratis untuk UMKM Kuliner",
     description: BRAND.longDescription,
     images: [
       {

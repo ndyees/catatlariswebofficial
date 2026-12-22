@@ -34,7 +34,7 @@ import { getLatestDownloads } from "@/lib/github/releases";
 import { formatBytes } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Catat Laris — Aplikasi Kasir & Pembukuan Gratis untuk UMKM Kuliner",
+  title: "Catat Laris | Aplikasi Kasir & Pembukuan Gratis untuk UMKM Kuliner",
   description:
     "Semua kebutuhan kasir dan pencatatan keuangan UMKM kuliner dalam satu aplikasi gratis berkonsep offline-first untuk Windows, Android, dan iOS.",
   alternates: {
