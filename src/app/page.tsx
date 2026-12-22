@@ -26,6 +26,7 @@ import { VersionBadge } from "@/components/shared/version-badge";
 import { FaqAccordion } from "@/components/shared/faq-accordion";
 import { CtaSection } from "@/components/shared/cta-section";
 import { MotionReveal } from "@/components/shared/motion-reveal";
+import { ScrollReveal } from "@/components/shared/scroll-reveal";
 import { ScreenshotGallery } from "@/components/shared/screenshot-gallery";
 import { HeroDeviceShowcase } from "@/components/landing/hero-device-showcase";
 import { FEATURED_FAQ_ITEMS } from "@/content/faq/faq-data";
@@ -304,14 +305,20 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {HOME_FEATURES.map((feature) => (
-              <FeatureCard
+            {HOME_FEATURES.map((feature, index) => (
+              <ScrollReveal
                 key={feature.title}
-                icon={feature.icon}
-                title={feature.title}
-                highlight={feature.highlight}
-                description={feature.description}
-              />
+                delay={Math.min(index * 0.045, 0.25)}
+                className="h-full"
+              >
+                <FeatureCard
+                  icon={feature.icon}
+                  title={feature.title}
+                  highlight={feature.highlight}
+                  description={feature.description}
+                  className="h-full"
+                />
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -340,20 +347,21 @@ export default async function HomePage() {
           />
 
           <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {HOW_IT_WORKS_STEPS.map((item) => (
-              <li
-                key={item.step}
-                className="flex flex-col gap-3 rounded-2xl border border-[#E9DED1] bg-[#FFFFFF] p-5 shadow-warm-sm"
-              >
-                <span className="inline-flex size-8 items-center justify-center rounded-lg bg-[#542A18] font-[family-name:var(--font-plus-jakarta-sans)] text-sm font-bold text-[#FFFCF7] tabular-nums">
-                  {item.step}
-                </span>
-                <h3 className="text-base font-bold text-[#542A18]">
-                  {item.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#78695F]">
-                  {item.description}
-                </p>
+            {HOW_IT_WORKS_STEPS.map((item, index) => (
+              <li key={item.step}>
+                <ScrollReveal delay={index * 0.055} className="h-full">
+                  <div className="flex h-full flex-col gap-3 rounded-2xl border border-[#E9DED1] bg-[#FFFFFF] p-5 shadow-warm-sm transition-[transform,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#D9C4AA] hover:shadow-warm-md">
+                    <span className="inline-flex size-8 items-center justify-center rounded-lg bg-[#542A18] font-[family-name:var(--font-plus-jakarta-sans)] text-sm font-bold text-[#FFFCF7] tabular-nums">
+                      {item.step}
+                    </span>
+                    <h3 className="text-base font-bold text-[#542A18]">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-[#78695F]">
+                      {item.description}
+                    </p>
+                  </div>
+                </ScrollReveal>
               </li>
             ))}
           </ol>
@@ -403,7 +411,7 @@ export default async function HomePage() {
                 <Link
                   key={item.id}
                   href={`/download#${item.id}`}
-                  className="group flex flex-col justify-between gap-5 rounded-2xl border border-[#E9DED1] bg-[#FFFCF7] p-6 transition-colors hover:border-[#C77A36] hover:bg-[#FFF0D8]/40"
+                  className="group flex flex-col justify-between gap-5 rounded-2xl border border-[#E9DED1] bg-[#FFFCF7] p-6 transition-[transform,border-color,background-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#C77A36] hover:bg-[#FFF0D8]/40 hover:shadow-warm-md active:scale-[0.99]"
                 >
                   <div className="flex flex-col gap-3">
                     <div className="flex items-center justify-between">

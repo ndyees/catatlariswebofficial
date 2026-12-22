@@ -40,10 +40,10 @@ export function MobileNav() {
       </Dialog.Trigger>
 
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-[#32190E]/35 backdrop-blur-[2px]" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-[#32190E]/35 backdrop-blur-[2px] data-[state=open]:animate-overlay-in data-[state=closed]:animate-overlay-out" />
         <Dialog.Content
           aria-describedby={undefined}
-          className="fixed inset-y-0 right-0 z-50 flex w-full max-w-xs flex-col border-l border-[#E9DED1] bg-[#FFFCF7] p-5 shadow-warm-lg"
+          className="fixed inset-y-0 right-0 z-50 flex w-full max-w-xs flex-col border-l border-[#E9DED1] bg-[#FFFCF7] p-5 shadow-warm-lg data-[state=open]:animate-drawer-in data-[state=closed]:animate-drawer-out"
         >
           <div className="flex items-center justify-between border-b border-[#E9DED1] pb-4">
             <Dialog.Title asChild>

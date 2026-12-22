@@ -18,7 +18,7 @@ export const PRODUCT_SCREENSHOTS: ProductScreenshot[] = [
   },
   {
     id: "kasir",
-    title: "Kasir Digital (POS)",
+    title: "Kasir Digital",
     caption:
       "Katalog menu dengan pencarian cepat, filter kategori Makanan & Minuman, serta indikator stok tersedia, menipis, hingga habis secara langsung.",
     module: "Kasir",

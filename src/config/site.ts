@@ -2,7 +2,7 @@ export const BRAND = {
   name: "Catat Laris",
   tagline: "Catat Penjualan, Pantau Keuntungan, Kembangkan Usaha.",
   shortDescription:
-    "Aplikasi kasir (POS) dan manajemen usaha gratis berkonsep offline-first untuk UMKM kuliner Indonesia.",
+    "Aplikasi kasir dan manajemen usaha gratis berkonsep offline-first untuk UMKM kuliner Indonesia.",
   longDescription:
     "Catat Laris adalah aplikasi Point of Sale (POS) dan manajemen keuangan usaha gratis berkonsep offline-first yang dirancang khusus untuk pelaku UMKM kuliner di Indonesia. Tersedia untuk Windows, Android, dan iOS melalui GitHub Releases resmi.",
 } as const;

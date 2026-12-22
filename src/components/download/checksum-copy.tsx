@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { Check, Copy } from "lucide-react";
 import { formatShortChecksum } from "@/lib/utils";
 
@@ -41,19 +42,35 @@ export function ChecksumCopy({ sha256 }: ChecksumCopyProps) {
         type="button"
         onClick={handleCopy}
         aria-label={copied ? "Checksum SHA-256 disalin" : "Salin checksum SHA-256"}
-        className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium text-[#87451F] transition-colors hover:bg-[#FFF0D8] cursor-pointer"
+        className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium text-[#87451F] transition-[transform,background-color] duration-150 hover:bg-[#FFF0D8] active:scale-95 cursor-pointer"
       >
-        {copied ? (
-          <>
-            <Check className="size-3" aria-hidden="true" />
-            <span>Disalin</span>
-          </>
-        ) : (
-          <>
-            <Copy className="size-3" aria-hidden="true" />
-            <span>Salin</span>
-          </>
-        )}
+        <AnimatePresence mode="wait" initial={false}>
+          {copied ? (
+            <motion.span
+              key="copied"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.8 }}
+              transition={{ duration: 0.14 }}
+              className="inline-flex items-center gap-1 text-[#542A18]"
+            >
+              <Check className="size-3" aria-hidden="true" />
+              <span>Disalin</span>
+            </motion.span>
+          ) : (
+            <motion.span
+              key="copy"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.8 }}
+              transition={{ duration: 0.14 }}
+              className="inline-flex items-center gap-1"
+            >
+              <Copy className="size-3" aria-hidden="true" />
+              <span>Salin</span>
+            </motion.span>
+          )}
+        </AnimatePresence>
       </button>
     </div>
   );

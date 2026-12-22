@@ -1,5 +1,5 @@
 ---
-title: "Transaksi Kasir (POS)"
+title: "Transaksi Kasir"
 description: "Cara mencatat pesanan Dine-in, Takeaway, atau Delivery di menu Kasir serta mencetak dan membagikan struk PDF 80mm."
 category: "Operasional"
 order: 7

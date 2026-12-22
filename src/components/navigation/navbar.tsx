@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Download } from "lucide-react";
+import { motion } from "motion/react";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { PrimaryButton } from "@/components/shared/button";
 import { MobileNav } from "@/components/navigation/mobile-nav";
@@ -22,7 +23,7 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:h-[4.25rem] sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C77A36]"
+          className="rounded-xl transition-transform duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C77A36]"
         >
           <BrandLogo size={36} />
         </Link>
@@ -39,13 +40,24 @@ export function Navbar() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
+                  "relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150",
                   active
-                    ? "bg-[#FFF0D8] font-semibold text-[#542A18]"
-                    : "text-[#78695F] hover:bg-[#FFF0D8]/60 hover:text-[#542A18]"
+                    ? "font-semibold text-[#542A18]"
+                    : "text-[#78695F] hover:text-[#542A18]"
                 )}
               >
-                {item.label}
+                {active ? (
+                  <motion.span
+                    layoutId="navbar-active-pill"
+                    transition={{
+                      type: "spring",
+                      stiffness: 420,
+                      damping: 34,
+                    }}
+                    className="absolute inset-0 -z-10 rounded-lg bg-[#FFF0D8]"
+                  />
+                ) : null}
+                <span>{item.label}</span>
               </Link>
             );
           })}

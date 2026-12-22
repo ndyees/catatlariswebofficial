@@ -1,6 +1,6 @@
 # Catat Laris — Official Website
 
-Website resmi untuk **Catat Laris**, aplikasi Point of Sale (POS) dan manajemen keuangan usaha gratis berkonsep *offline-first* untuk UMKM kuliner di Indonesia.
+Website resmi untuk **Catat Laris**, aplikasi Point of Sale dan manajemen keuangan usaha gratis berkonsep *offline-first* untuk UMKM kuliner di Indonesia.
 
 > *"Catat Penjualan, Pantau Keuntungan, Kembangkan Usaha."*
 

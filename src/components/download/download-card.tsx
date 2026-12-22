@@ -37,7 +37,7 @@ export function DownloadCard({ data }: DownloadCardProps) {
   return (
     <article
       id={data.platform}
-      className="flex scroll-mt-24 flex-col justify-between rounded-2xl border border-[#E9DED1] bg-[#FFFFFF] p-6 shadow-warm-sm transition-colors hover:border-[#D9C4AA]"
+      className="flex scroll-mt-24 flex-col justify-between rounded-2xl border border-[#E9DED1] bg-[#FFFFFF] p-6 shadow-warm-sm transition-[transform,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#D9C4AA] hover:shadow-warm-md"
     >
       <div className="flex flex-col gap-5">
         <div className="flex items-start justify-between gap-3">
